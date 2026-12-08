@@ -596,8 +596,20 @@ p {
   .header.is-scrolled .brand img {
     height: 40px;
   }
+  /* Mobile: menu and WhatsApp on the left, logo on the right. */
   .navbar__in {
-    grid-template-columns: 1fr auto 1fr;
+    grid-template-columns: auto 1fr;
+  }
+  .navbar__in > .brand {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: end;
+  }
+  .navbar__end {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    flex-direction: row-reverse;
   }
   .topbar {
     font-size: 9.5px;

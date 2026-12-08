@@ -218,6 +218,34 @@ export const featuredSets = ["the-midnight-royale", "the-dusk-stripe", "the-onyx
   (s) => getProduct(s)!,
 );
 
+/**
+ * Where each model's head sits in each photo, as "x% y%" (y = just above the
+ * top of the head). Used as the CSS object-position whenever a photo is cropped
+ * to fit its frame, so the full face always stays in view. Add an entry when
+ * you add a photo; anything missing falls back to centred, near the top.
+ */
+export const focus: Record<string, string> = {
+  "azure-stripe-1": "50% 4%",
+  "bordeaux-luxe-1": "52% 29%",
+  "bordeaux-luxe-2": "58% 2%",
+  "citrine-royale-1": "43% 29%",
+  "citrine-royale-2": "46% 7%",
+  "cocoa-royale-1": "47% 6%",
+  "dusk-stripe-1": "48% 6%",
+  "ebony-knot-1": "50% 7%",
+  "midnight-royale-1": "47% 5%",
+  "mocha-royale-1": "50% 12%",
+  "mocha-royale-2": "42% 13%",
+  "navy-pinstripe-1": "50% 16%",
+  "onyx-royale-1": "47% 2%",
+  "verdant-stripe-1": "48% 2%",
+  "verdant-stripe-2": "45% 1%",
+  "verdant-stripe-3": "50% 4%",
+};
+
+/** object-position for a photo path, keeping the model's face in frame. */
+export const focusOf = (src: string) => focus[src.split("/").pop()!.replace(/\.\w+$/, "")] ?? "50% 10%";
+
 /** Short reels for the "In motion" strip. Posters live in /public/images/posters. */
 export const reels = [
   { src: "citrine-royale", label: "The Citrine Royale", href: "/shop/the-citrine-royale" },

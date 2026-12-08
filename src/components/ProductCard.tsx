@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { collectionName, type Product } from "@/content/site";
+import { collectionName, focusOf, type Product } from "@/content/site";
 
 export function ProductCard({ product, preload = false }: { product: Product; preload?: boolean }) {
   const [first, second] = product.images;
@@ -9,8 +9,8 @@ export function ProductCard({ product, preload = false }: { product: Product; pr
     <Link href={`/shop/${product.slug}`} className="card">
       <div className="card__media">
         {tag && <span className="card__tag">{tag}</span>}
-        <Image src={first} alt={product.name} fill sizes="(max-width: 560px) 78vw, (max-width: 900px) 50vw, 33vw" preload={preload} />
-        {second && <Image src={second} alt="" fill sizes="(max-width: 560px) 78vw, (max-width: 900px) 50vw, 33vw" />}
+        <Image src={first} alt={product.name} style={{ objectPosition: focusOf(first) }} fill sizes="(max-width: 560px) 78vw, (max-width: 900px) 50vw, 33vw" preload={preload} />
+        {second && <Image src={second} alt="" style={{ objectPosition: focusOf(second) }} fill sizes="(max-width: 560px) 78vw, (max-width: 900px) 50vw, 33vw" />}
       </div>
       <div>
         <h3 className="card__name">{product.name}</h3>

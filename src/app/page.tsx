@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { collections, featuredSets, newArrivals, pillars, reels, site } from "@/content/site";
+import { collections, featuredSets, focusOf, newArrivals, pillars, reels, site } from "@/content/site";
 import { AutoVideo } from "@/components/AutoVideo";
 import { Hero } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
@@ -66,7 +66,7 @@ export default function Home() {
             {collections.map((c, i) => (
               <Reveal key={c.slug} delay={i * 70}>
                 <Link href={c.href ?? `/shop/collections/${c.slug}`} className="coll" style={{ display: "block" }}>
-                  <Image src={c.image} alt="" fill sizes="(max-width: 900px) 50vw, 25vw" />
+                  <Image src={c.image} alt="" style={{ objectPosition: focusOf(c.image) }} fill sizes="(max-width: 900px) 50vw, 25vw" />
                   <span className="coll__copy">
                     <span className="coll__name">{c.name}</span>
                     <span className="coll__blurb">{c.blurb}</span>
@@ -82,7 +82,9 @@ export default function Home() {
       <section className="section">
         <div className="wrap">
           <div className="statement">
-            <Image src="/images/products/ebony-knot-1.webp" alt="" fill sizes="100vw" />
+            <div className="statement__media">
+              <Image src="/images/products/ebony-knot-1.webp" alt="The Ebony Knot kaftan" style={{ objectPosition: focusOf("ebony-knot-1") }} fill sizes="(max-width: 860px) 100vw, 50vw" />
+            </div>
             <Reveal className="statement__copy">
               <p className="eyebrow">{site.tagline}</p>
               <p>Menswear made to fit your style, cut in Lagos and worn with confidence.</p>

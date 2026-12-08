@@ -1079,27 +1079,30 @@ p {
 }
 
 /* ---------- Statement band ---------- */
+/* Statement: copy on the left, the portrait on the right so the face stays clear. */
 .statement {
-  position: relative;
-  height: clamp(440px, 62vw, 740px);
-  overflow: hidden;
   display: grid;
-  place-items: center;
-  text-align: center;
+  grid-template-columns: 1fr 1fr;
+  min-height: clamp(440px, 52vw, 740px);
+  overflow: hidden;
   color: var(--paper);
   background: var(--night);
 }
-.statement img {
+.statement__media {
+  position: relative;
+  order: 2;
+  min-height: 100%;
+}
+.statement__media img {
   object-fit: cover;
-  object-position: center 30%;
-  opacity: 0.55;
 }
 .statement__copy {
   position: relative;
   display: grid;
-  gap: 20px;
-  justify-items: center;
-  padding: 0 var(--pad);
+  align-content: center;
+  justify-items: start;
+  gap: 24px;
+  padding: clamp(40px, 6vw, 96px);
 }
 .statement__copy p:not(.eyebrow) {
   font-size: clamp(26px, 3.4vw, 44px);
@@ -1107,6 +1110,16 @@ p {
   letter-spacing: -0.035em;
   font-weight: 500;
   max-width: 20ch;
+}
+@media (max-width: 860px) {
+  .statement {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+  .statement__media {
+    order: 0;
+    aspect-ratio: 4 / 5;
+  }
 }
 .statement__copy .eyebrow {
   color: var(--gold-soft);
@@ -1528,6 +1541,10 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+/* Product films are 9:16; keep the upper part (the face) when cropping to 3:4. */
+.pdp__shot video {
+  object-position: 50% 8%;
 }
 .pdp__info {
   position: sticky;

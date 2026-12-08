@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { collectionName, getProduct, links, policies, products, site } from "@/content/site";
+import { collectionName, focusOf, getProduct, links, policies, products, site } from "@/content/site";
 import { AutoVideo } from "@/components/AutoVideo";
 import { ArrowIcon, ChevronIcon, InstagramIcon } from "@/components/Icons";
 import { OrderPanel } from "@/components/OrderPanel";
@@ -59,7 +59,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
         <div className="pdp__gallery">
           {product.images.map((src, i) => (
             <div className="pdp__shot" key={src}>
-              <Image src={src} alt={i === 0 ? product.name : `${product.name}, view ${i + 1}`} fill sizes="(max-width: 900px) 86vw, 60vw" preload={i === 0} />
+              <Image src={src} style={{ objectPosition: focusOf(src) }} alt={i === 0 ? product.name : `${product.name}, view ${i + 1}`} fill sizes="(max-width: 900px) 86vw, 60vw" preload={i === 0} />
             </div>
           ))}
           {product.video && (

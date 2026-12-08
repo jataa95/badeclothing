@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { links, pillars, site } from "@/content/site";
+import { focusOf, links, pillars, site } from "@/content/site";
 import { OrderCta } from "@/components/OrderCta";
 import { Reveal } from "@/components/Reveal";
 import { ArrowIcon, InstagramIcon } from "@/components/Icons";
@@ -24,7 +24,7 @@ export default function AboutPage() {
         </header>
         <div className="split">
           <Reveal className="split__media">
-            <Image src="/images/products/cocoa-royale-1.webp" alt="The Cocoa Royale kaftan in the Bade studio" fill sizes="(max-width: 900px) 100vw, 50vw" preload />
+            <Image src="/images/products/cocoa-royale-1.webp" style={{ objectPosition: focusOf("cocoa-royale-1") }} alt="The Cocoa Royale kaftan in the Bade studio" fill sizes="(max-width: 900px) 100vw, 50vw" preload />
           </Reveal>
           <Reveal className="prose" delay={100}>
             <p>
@@ -71,7 +71,7 @@ export default function AboutPage() {
           <div className="mosaic">
             {["midnight-royale-1", "verdant-stripe-3", "dusk-stripe-1"].map((n, i) => (
               <Reveal key={n} delay={i * 80}>
-                <Image src={`/images/products/${n}.webp`} alt="" fill sizes="(max-width: 560px) 50vw, 33vw" />
+                <Image src={`/images/products/${n}.webp`} alt="" style={{ objectPosition: focusOf(n) }} fill sizes="(max-width: 560px) 50vw, 33vw" />
               </Reveal>
             ))}
           </div>

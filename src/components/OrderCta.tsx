@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { links, site } from "@/content/site";
+import { focusOf, links, site } from "@/content/site";
 import { PhoneIcon, WhatsAppIcon } from "./Icons";
 import { Reveal } from "./Reveal";
 
@@ -26,7 +26,7 @@ export function OrderCta() {
             <small>By placing an order with us, you agree to our ordering policies.</small>
           </div>
           <div className="cta__media">
-            <Image src="/images/products/verdant-stripe-1.webp" alt="A couple in matching Bade Clothing striped shirts" fill sizes="(max-width: 860px) 100vw, 50vw" />
+            <Image src="/images/products/verdant-stripe-1.webp" style={{ objectPosition: focusOf("verdant-stripe-1") }} alt="A couple in matching Bade Clothing striped shirts" fill sizes="(max-width: 860px) 100vw, 50vw" />
           </div>
         </Reveal>
       </div>

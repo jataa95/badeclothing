@@ -44,7 +44,7 @@ export function Footer() {
           </div>
         </div>
         <p className="footer__sign" aria-hidden>
-          {site.signoff}
+          Let&rsquo;s make your <em>next fit.</em>
         </p>
         <div className="footer__bottom">
           <span>

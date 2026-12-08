@@ -2,40 +2,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { collections, featuredSets, newArrivals, pillars, reels, site } from "@/content/site";
 import { AutoVideo } from "@/components/AutoVideo";
+import { Hero } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
 import { OrderCta } from "@/components/OrderCta";
 import { Reveal } from "@/components/Reveal";
 import { ArrowIcon } from "@/components/Icons";
 
-const heroClips = [
-  { name: "hero-citrine-royale", label: "The Citrine Royale on the move" },
-  { name: "hero-mocha-royale", label: "The Mocha Royale on the move" },
-  { name: "hero-bordeaux-luxe", label: "The Bordeaux Luxe on the move" },
-];
 
 export default function Home() {
   return (
     <>
-      {/* Hero */}
-      <section className="hero">
-        <div className="wrap">
-          <div className="hero__frame">
-            {heroClips.map((c) => (
-              <div className="media" key={c.name}>
-                <AutoVideo name={c.name} label={c.label} />
-              </div>
-            ))}
-            <div className="hero__shade" />
-            <div className="hero__copy">
-              <p className="eyebrow">Bespoke &amp; ready-to-wear menswear · Lagos</p>
-              <h1 className="h1">{site.signoff}</h1>
-              <Link href="/shop" className="btn btn--light">
-                Shop now
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       {/* New arrivals */}
       <section className="section">
@@ -43,7 +20,9 @@ export default function Home() {
           <Reveal className="head">
             <div>
               <p className="eyebrow">Available as seen</p>
-              <h2 className="h2">New Arrivals</h2>
+              <h2 className="h2">
+                New <em>Arrivals</em>
+              </h2>
             </div>
             <Link href="/shop" className="btn">
               View more
@@ -77,7 +56,9 @@ export default function Home() {
         <div className="wrap">
           <Reveal className="head">
             <div>
-              <h2 className="h2">Collections</h2>
+              <h2 className="h2">
+                The <em>Collections</em>
+              </h2>
             </div>
           </Reveal>
           <div className="collections">
@@ -118,7 +99,9 @@ export default function Home() {
           <Reveal className="head">
             <div>
               <p className="eyebrow">@{site.instagram}</p>
-              <h2 className="h2">In Motion</h2>
+              <h2 className="h2">
+                In <em>Motion</em>
+              </h2>
             </div>
             <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="btn">
               Follow
@@ -144,7 +127,9 @@ export default function Home() {
           <Reveal className="head">
             <div>
               <p className="eyebrow">Ready to wear</p>
-              <h2 className="h2">Two-Piece Sets</h2>
+              <h2 className="h2">
+                Two-Piece <em>Sets</em>
+              </h2>
             </div>
             <Link href="/shop/collections/two-piece-sets" className="btn">
               View more

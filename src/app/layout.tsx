@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter_Tight } from "next/font/google";
+import { Bodoni_Moda, Jost } from "next/font/google";
 import { links, site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,7 +8,8 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const sans = Inter_Tight({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const sans = Jost({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const serif = Bodoni_Moda({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], display: "swap" });
 
 const title = "Bade Clothing — Bespoke & ready-to-wear menswear, Lagos";
 
@@ -38,7 +39,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={sans.variable}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body>
         <SmoothScroll />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

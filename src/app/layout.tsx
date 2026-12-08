@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bodoni_Moda, Jost } from "next/font/google";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import { links, site } from "@/content/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -8,8 +8,8 @@ import { WhatsAppFab } from "@/components/WhatsAppFab";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 
-const sans = Jost({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
-const serif = Bodoni_Moda({ variable: "--font-serif", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], display: "swap" });
+const sans = Manrope({ variable: "--font-sans", subsets: ["latin"], display: "swap" });
+const serif = Cormorant_Garamond({ variable: "--font-serif", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"], display: "swap" });
 
 const title = "Bade Clothing — Bespoke & ready-to-wear menswear, Lagos";
 

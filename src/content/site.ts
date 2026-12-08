@@ -20,6 +20,14 @@ export const site = {
   city: "Lagos",
 };
 
+/** Top banner messages, shown as a slow ticker. The first one is highlighted. */
+export const announcements = [
+  "December Sale — festive discounts on every piece",
+  "Nationwide delivery",
+  "Bespoke & ready-to-wear",
+  "Order on WhatsApp",
+];
+
 export const links = {
   instagram: `https://instagram.com/${site.instagram}`,
   instagramBackup: `https://instagram.com/${site.instagramBackup}`,

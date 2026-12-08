@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
-import { links, site } from "@/content/site";
+import { announcements, links, site } from "@/content/site";
 import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 const left = [
@@ -55,12 +55,17 @@ export function Header() {
     <>
       <header className={`header${overlay ? " header--overlay" : ""}${scrolled ? " is-scrolled" : ""}${open ? " is-open" : ""}`}>
         <div className="topbar">
-          <p>
-            Nationwide delivery <span>·</span> Bespoke &amp; ready-to-wear <span className="topbar__more">·</span>{" "}
-            <a className="topbar__more" href={order} target="_blank" rel="noopener noreferrer">
-              Order on WhatsApp
-            </a>
-          </p>
+          <a className="topbar__track" href={order} target="_blank" rel="noopener noreferrer" aria-label={announcements.join(". ")}>
+            {[0, 1].map((copy) => (
+              <span key={copy} className="topbar__group" aria-hidden>
+                {announcements.map((a, i) => (
+                  <span key={a} className={i === 0 ? "topbar__item topbar__item--sale" : "topbar__item"}>
+                    {a}
+                  </span>
+                ))}
+              </span>
+            ))}
+          </a>
         </div>
         <div className="navbar">
           <div className="wrap navbar__in">

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { links, pillars, site } from "@/content/site";
 import { OrderCta } from "@/components/OrderCta";
 import { Reveal } from "@/components/Reveal";
-import { InstagramIcon } from "@/components/Icons";
+import { ArrowIcon, InstagramIcon } from "@/components/Icons";
 
 export const metadata: Metadata = {
   title: "About",
@@ -44,7 +44,7 @@ export default function AboutPage() {
             </p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 8 }}>
               <Link href="/shop" className="btn btn--solid">
-                Shop the collection
+                Shop the collection <ArrowIcon />
               </Link>
               <a href={links.instagram} className="btn" target="_blank" rel="noopener noreferrer">
                 <InstagramIcon /> @{site.instagram}

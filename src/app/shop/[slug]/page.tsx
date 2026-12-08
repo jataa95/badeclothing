@@ -4,7 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { collectionName, getProduct, links, policies, products, site } from "@/content/site";
 import { AutoVideo } from "@/components/AutoVideo";
-import { ChevronIcon, InstagramIcon } from "@/components/Icons";
+import { ArrowIcon, ChevronIcon, InstagramIcon } from "@/components/Icons";
 import { OrderPanel } from "@/components/OrderPanel";
 import { ProductCard } from "@/components/ProductCard";
 import { SizeTable } from "@/components/SizeTable";
@@ -126,7 +126,7 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
             <h2 className="h2">Browse more</h2>
           </div>
           <Link href="/shop" className="btn">
-            View all
+            View all <ArrowIcon />
           </Link>
         </div>
         <div className="grid grid--scroll">

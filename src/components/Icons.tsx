@@ -37,7 +37,7 @@ export const ChevronIcon = (p: P) => (
 );
 
 export const ArrowIcon = (p: P) => (
-  <svg viewBox="0 0 24 24" {...base} {...p}>
+  <svg viewBox="0 0 24 24" className="icon-arrow" {...base} {...p}>
     <path d="M5 12h14M13 6l6 6-6 6" />
   </svg>
 );

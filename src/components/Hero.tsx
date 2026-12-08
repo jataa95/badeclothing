@@ -66,21 +66,9 @@ export function Hero() {
       </div>
 
       <div className="hero__foot">
-        <Link href="/shop/the-citrine-royale" className="hero__caption">
-          <span className="hero__no">N°01</span>
-          <span>
-            The Citrine Royale
-            <small>Available as seen</small>
-          </span>
+        <Link href="/shop" className="btn btn--light">
+          Shop the collection <ArrowIcon />
         </Link>
-        <span className="hero__scroll" aria-hidden>
-          <i />
-        </span>
-        <div className="hero__actions">
-          <Link href="/shop" className="btn btn--light">
-            Shop the collection <ArrowIcon />
-          </Link>
-        </div>
       </div>
     </section>
   );

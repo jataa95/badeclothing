@@ -25,7 +25,7 @@ export default function Home() {
               </h2>
             </div>
             <Link href="/shop" className="btn">
-              View more
+              View more <ArrowIcon />
             </Link>
           </Reveal>
           <div className="grid grid--scroll">
@@ -86,7 +86,7 @@ export default function Home() {
               <p className="eyebrow">{site.tagline}</p>
               <p>Menswear made to fit your style, cut in Lagos and worn with confidence.</p>
               <Link href="/about" className="btn btn--light">
-                Our story
+                Our story <ArrowIcon />
               </Link>
             </Reveal>
           </div>
@@ -104,7 +104,7 @@ export default function Home() {
               </h2>
             </div>
             <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="btn">
-              Follow
+              Follow <ArrowIcon />
             </a>
           </Reveal>
           <div className="reels">
@@ -132,7 +132,7 @@ export default function Home() {
               </h2>
             </div>
             <Link href="/shop/collections/two-piece-sets" className="btn">
-              View more
+              View more <ArrowIcon />
             </Link>
           </Reveal>
           <div className="grid grid--scroll">

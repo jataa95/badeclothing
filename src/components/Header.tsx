@@ -96,8 +96,11 @@ export function Header() {
                 <span>Order</span>
               </a>
               <button className="burger" type="button" aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen((o) => !o)}>
-                <span />
-                <span />
+                <span className="burger__label">{open ? "Close" : "Menu"}</span>
+                <span className="burger__icon" aria-hidden>
+                  <i />
+                  <i />
+                </span>
               </button>
             </div>
           </div>

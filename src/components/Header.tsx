@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type CSSProperties } from "react";
 import { announcements, links, site } from "@/content/site";
-import { InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
+import { ArrowIcon, InstagramIcon, PhoneIcon, WhatsAppIcon } from "./Icons";
 
 const left = [
   { label: "Shop", href: "/shop" },
@@ -114,7 +114,7 @@ export function Header() {
         </nav>
         <div className="mobile-menu__foot">
           <a className="btn btn--gold btn--block" href={order} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon /> Order on WhatsApp
+            <WhatsAppIcon /> Order on WhatsApp <ArrowIcon />
           </a>
           <div className="mobile-menu__row">
             <a href={links.call}>

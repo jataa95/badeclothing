@@ -8,7 +8,6 @@ import { OrderCta } from "@/components/OrderCta";
 import { Reveal } from "@/components/Reveal";
 import { ArrowIcon } from "@/components/Icons";
 
-
 export default function Home() {
   return (
     <>
@@ -24,9 +23,6 @@ export default function Home() {
                 New <em>Arrivals</em>
               </h2>
             </div>
-            <Link href="/shop" className="btn">
-              View more <ArrowIcon />
-            </Link>
           </Reveal>
           <div className="grid grid--scroll">
             {newArrivals.map((p, i) => (
@@ -34,6 +30,11 @@ export default function Home() {
                 <ProductCard product={p} />
               </Reveal>
             ))}
+          </div>
+          <div className="more">
+            <Link href="/shop" className="btn">
+              View more <ArrowIcon />
+            </Link>
           </div>
         </div>
       </section>
@@ -103,9 +104,6 @@ export default function Home() {
                 In <em>Motion</em>
               </h2>
             </div>
-            <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="btn">
-              Follow <ArrowIcon />
-            </a>
           </Reveal>
           <div className="reels">
             {reels.map((r) => (
@@ -117,6 +115,11 @@ export default function Home() {
                 </Link>
               </div>
             ))}
+          </div>
+          <div className="more">
+            <a href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener noreferrer" className="btn">
+              Follow on Instagram <ArrowIcon />
+            </a>
           </div>
         </div>
       </section>
@@ -131,9 +134,6 @@ export default function Home() {
                 Two-Piece <em>Sets</em>
               </h2>
             </div>
-            <Link href="/shop/collections/two-piece-sets" className="btn">
-              View more <ArrowIcon />
-            </Link>
           </Reveal>
           <div className="grid grid--scroll">
             {featuredSets.map((p, i) => (
@@ -141,6 +141,11 @@ export default function Home() {
                 <ProductCard product={p} />
               </Reveal>
             ))}
+          </div>
+          <div className="more">
+            <Link href="/shop/collections/two-piece-sets" className="btn">
+              View more <ArrowIcon />
+            </Link>
           </div>
         </div>
       </section>

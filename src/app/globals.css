@@ -151,121 +151,87 @@ p {
 }
 
 /* ---------- Buttons ----------
-   Rounded pills. A trailing arrow sits in its own disc and turns on hover, while
-   a circular fill spreads out from it across the button. */
+   Text-only: letter-spaced capitals over a hairline, with an arrow. On hover a
+   gold line draws across the hairline and the arrow slides on. */
 .btn {
-  --bg: transparent;
   --fg: var(--ink);
-  --bd: color-mix(in srgb, var(--ink) 28%, transparent);
-  --fill: var(--ink);
-  --fill-fg: var(--paper);
-  --chip: var(--ink);
-  --chip-fg: var(--paper);
+  --line-c: color-mix(in srgb, currentColor 35%, transparent);
+  --hover: var(--gold);
   position: relative;
-  isolation: isolate;
-  overflow: hidden;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  min-height: 52px;
-  padding: 0 30px;
-  border: 1px solid var(--bd);
-  border-radius: 999px;
-  background: var(--bg);
+  gap: 12px;
+  padding: 10px 0 12px;
+  border: 0;
+  background: none;
   color: var(--fg);
   font-family: var(--font-sans), system-ui, sans-serif;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
-  transition:
-    color 0.6s var(--ease),
-    border-color 0.6s var(--ease),
-    box-shadow 0.6s var(--ease);
+  transition: color 0.5s var(--ease);
 }
-.btn::before {
+.btn::before,
+.btn::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
-  background: var(--fill);
-  clip-path: circle(0% at calc(100% - 30px) 50%);
-  transition: clip-path 0.7s var(--ease);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line-c);
+}
+.btn::after {
+  height: 1.5px;
+  background: var(--hover);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease);
 }
 .btn:hover {
-  color: var(--fill-fg);
-  border-color: var(--fill);
-  box-shadow: 0 14px 34px -16px rgba(20, 17, 13, 0.55);
+  color: var(--hover);
 }
-.btn:hover::before {
-  clip-path: circle(150% at calc(100% - 30px) 50%);
+.btn:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
 .btn svg {
-  width: 17px;
-  height: 17px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  transition:
-    transform 0.6s var(--ease),
-    background 0.6s var(--ease),
-    color 0.6s var(--ease);
+  transition: transform 0.6s var(--ease);
 }
-/* Trailing arrow in a disc. */
 .btn > .icon-arrow {
-  width: 38px;
-  height: 38px;
-  padding: 11px;
-  margin-right: -23px;
-  border-radius: 50%;
-  background: var(--chip);
-  color: var(--chip-fg);
-  transform: rotate(-45deg);
+  width: 18px;
+  height: 18px;
+}
+.btn--block > .icon-arrow {
+  margin-left: auto;
 }
 .btn:hover > .icon-arrow {
-  background: var(--fill-fg);
-  color: var(--fill);
-  transform: rotate(0deg);
+  transform: translateX(6px);
 }
 .btn--solid {
-  --bg: var(--ink);
-  --bd: var(--ink);
-  --fg: var(--paper);
-  --fill: var(--gold);
-  --fill-fg: var(--paper);
-  --chip: var(--gold);
-  --chip-fg: var(--paper);
+  --fg: var(--ink);
 }
 .btn--gold {
-  --bg: var(--gold);
-  --bd: var(--gold);
-  --fg: var(--paper);
-  --fill: var(--paper);
-  --fill-fg: var(--ink);
-  --chip: var(--paper);
-  --chip-fg: var(--gold);
+  --fg: var(--gold);
+  --hover: var(--ink);
 }
-.btn--light {
-  --bg: var(--paper);
-  --bd: var(--paper);
-  --fg: var(--ink);
-  --fill: var(--gold);
-  --fill-fg: var(--paper);
-  --chip: var(--ink);
-  --chip-fg: var(--paper);
-}
+.btn--light,
 .btn--ghost {
-  --bd: rgba(255, 253, 247, 0.4);
   --fg: var(--paper);
-  --fill: var(--paper);
-  --fill-fg: var(--ink);
-  --chip: var(--paper);
-  --chip-fg: var(--ink);
+  --hover: var(--gold-soft);
 }
 .btn--block {
   width: 100%;
-  min-height: 56px;
+  justify-content: flex-start;
+  padding: 16px 0 18px;
+  font-size: 12.5px;
 }
 /* Text link with a drawn underline. */
 .link {
@@ -647,12 +613,14 @@ p {
   --hero-gold: #b98a35;
   --step-1: 18px;
   --step-2: 40px;
+  --hero-h: clamp(640px, calc(100svh - var(--bar)), 1080px);
+  --hero-pad: clamp(36px, 6svh, 72px);
+  /* Arch height = what is left of the hero under the navbar, padding and outline. */
+  --arch-h: min(820px, calc(var(--hero-h) - var(--head) - 2 * var(--hero-pad) - var(--step-2)));
   position: relative;
-  height: calc(100svh - var(--bar));
-  min-height: 640px;
-  max-height: 1080px;
+  height: var(--hero-h);
   margin-top: calc(var(--head) * -1);
-  padding: calc(var(--head) + clamp(36px, 6svh, 72px)) 0 clamp(36px, 6svh, 72px);
+  padding: calc(var(--head) + var(--hero-pad)) 0 var(--hero-pad);
   overflow: hidden;
   background: #0b0907;
   color: var(--paper);
@@ -681,9 +649,10 @@ p {
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: auto auto;
+  justify-content: center;
   align-items: center;
-  gap: clamp(32px, 5vw, 96px);
+  gap: clamp(40px, 6vw, 120px);
 }
 
 /* Copy */
@@ -774,9 +743,8 @@ p {
 }
 .hero__arch {
   position: relative;
-  height: 100%;
-  max-height: 820px;
-  aspect-ratio: 9 / 16;
+  height: var(--arch-h);
+  width: calc(var(--arch-h) * 9 / 16);
 }
 .hero__arch::before,
 .hero__arch::after {
@@ -861,6 +829,7 @@ p {
       linear-gradient(180deg, rgba(11, 9, 7, 0.6) 0%, transparent 25%, transparent 70%, rgba(11, 9, 7, 0.9) 100%);
   }
   .hero__inner {
+    justify-content: stretch;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: minmax(0, 1fr) auto;
     gap: 24px;
@@ -876,6 +845,9 @@ p {
     grid-area: 1 / 1;
   }
   .hero__arch {
+    height: 100%;
+    width: auto;
+    aspect-ratio: 9 / 16;
     max-width: calc(100vw - 2 * var(--pad) - 2 * var(--step-2));
   }
   .hero__frame video {
@@ -906,11 +878,6 @@ p {
     justify-self: center;
     margin: 0;
   }
-  .hero .btn {
-    min-height: 48px;
-    padding: 0 26px;
-    font-size: 11px;
-  }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero *,
@@ -922,15 +889,21 @@ p {
 
 /* ---------- Section heads ---------- */
 .head {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
-  margin-bottom: clamp(20px, 2.4vw, 28px);
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  margin-bottom: clamp(28px, 3.6vw, 48px);
 }
 .head > div {
   display: grid;
-  gap: 8px;
+  justify-items: center;
+  gap: 12px;
+}
+/* Section call to action, centred under its gallery. */
+.more {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(32px, 4vw, 56px);
 }
 
 /* ---------- Product grid ---------- */
@@ -1236,7 +1209,7 @@ p {
 .cta__actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 12px 36px;
   margin-top: 8px;
 }
 .cta__media {
@@ -1963,4 +1936,10 @@ p {
 .crumbs,
 .shop__count {
   letter-spacing: 0.04em;
+}
+
+/* Buttons on the dark mobile menu. */
+.mobile-menu .btn--gold {
+  --fg: var(--gold-soft);
+  --hover: var(--paper);
 }

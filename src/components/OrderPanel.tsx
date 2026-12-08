@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { links, sizes, type Product } from "@/content/site";
-import { WhatsAppIcon } from "./Icons";
+import { ArrowIcon, WhatsAppIcon } from "./Icons";
 
 const options = [...sizes, "Bespoke"] as const;
 
@@ -46,7 +46,7 @@ export function OrderPanel({ product }: { product: Product }) {
         </div>
       </div>
       <a className="btn btn--solid btn--block" href={links.whatsapp(message)} target="_blank" rel="noopener noreferrer">
-        <WhatsAppIcon /> Order on WhatsApp
+        <WhatsAppIcon /> Order on WhatsApp <ArrowIcon />
       </a>
       <p className="pdp__note">Orders are confirmed once payment is received. Production takes at least 3 working days.</p>
     </div>

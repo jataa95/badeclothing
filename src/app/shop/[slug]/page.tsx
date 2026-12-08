@@ -125,14 +125,16 @@ export default async function ProductPage({ params }: PageProps<"/shop/[slug]">)
           <div>
             <h2 className="h2">Browse more</h2>
           </div>
-          <Link href="/shop" className="btn">
-            View all <ArrowIcon />
-          </Link>
         </div>
         <div className="grid grid--scroll">
           {related.map((p) => (
             <ProductCard key={p.slug} product={p} />
           ))}
+        </div>
+        <div className="more">
+          <Link href="/shop" className="btn">
+            View all <ArrowIcon />
+          </Link>
         </div>
       </section>
     </div>

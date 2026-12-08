@@ -637,29 +637,26 @@ p {
     font-size: 9.5px;
     letter-spacing: 0.18em;
   }
-  .hero .btn {
-    min-height: 48px;
-    padding: 0 26px;
-    font-size: 11px;
-  }
 }
 
-/* ---------- Hero ---------- */
+/* ---------- Hero ----------
+   Split layout: copy on the left, the arch film on the right. The hero's own
+   padding keeps everything below the (overlaid) navbar, and the arch is sized
+   from the row it sits in rather than from the viewport. */
 .hero {
+  --hero-gold: #b98a35;
+  --step-1: 18px;
+  --step-2: 40px;
   position: relative;
   height: calc(100svh - var(--bar));
-  min-height: 620px;
-  max-height: 1100px;
+  min-height: 640px;
+  max-height: 1080px;
   margin-top: calc(var(--head) * -1);
+  padding: calc(var(--head) + clamp(36px, 6svh, 72px)) 0 clamp(36px, 6svh, 72px);
   overflow: hidden;
-  --hero-gold: #b98a35;
-  /* Arch height: whatever is left under the navbar once the button row and the
-     outer outline have room, so the arches never reach the navbar. */
-  --frame-h: clamp(360px, calc(100svh - var(--bar) - var(--head) - 240px), 720px);
   background: #0b0907;
   color: var(--paper);
   display: grid;
-  grid-template-rows: 1fr auto;
 }
 .hero__bg {
   position: absolute;
@@ -675,138 +672,156 @@ p {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(110% 80% at 50% 45%, rgba(11, 9, 7, 0.25) 20%, rgba(11, 9, 7, 0.8) 100%),
-    linear-gradient(180deg, rgba(11, 9, 7, 0.6) 0%, rgba(11, 9, 7, 0.2) 24%, rgba(11, 9, 7, 0.2) 66%, rgba(11, 9, 7, 0.9) 100%);
+    linear-gradient(90deg, rgba(11, 9, 7, 0.92) 0%, rgba(11, 9, 7, 0.6) 45%, rgba(11, 9, 7, 0.35) 100%),
+    linear-gradient(180deg, rgba(11, 9, 7, 0.7) 0%, transparent 25%, transparent 75%, rgba(11, 9, 7, 0.9) 100%);
 }
-.hero__stage {
+.hero__inner {
   position: relative;
-  display: grid;
-  place-items: center;
-  padding-top: calc(var(--head) + 40px);
-}
-.hero__frame {
-  position: relative;
-  height: var(--frame-h);
-  aspect-ratio: 9 / 16;
-  border-radius: 999px 999px 0 0;
-  overflow: hidden;
-  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.45);
-  animation: hero-arch 1.7s var(--ease) 0.15s both;
-}
-.hero__frame video {
-  width: 100%;
+  z-index: 1;
   height: 100%;
-  object-fit: cover;
-  filter: brightness(0.78) contrast(1.05);
-  border-radius: inherit;
-  animation: hero-zoom 2.4s var(--ease) 0.15s both;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(32px, 5vw, 96px);
 }
-/* Shade the film where the headline crosses it. */
-.hero__frame::after {
+
+/* Copy */
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  align-content: center;
+}
+.hero__eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(20px, 3svh, 32px);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 253, 247, 0.7);
+  animation: hero-fade 1.2s var(--ease) 0.4s both;
+}
+.hero__eyebrow::before {
   content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgba(11, 9, 7, 0.15) 0%, rgba(11, 9, 7, 0.35) 45%, rgba(11, 9, 7, 0.55) 100%);
-  pointer-events: none;
-}
-/* Stepped arch outlines, echoing the Bade studio wall. */
-.hero__stage::before,
-.hero__stage::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  height: calc(var(--frame-h) + var(--step));
-  width: calc(var(--frame-h) * 9 / 16 + var(--step) * 2);
-  transform: translateX(-50%);
-  border: 1px solid rgba(217, 184, 116, 0.28);
-  border-bottom: 0;
-  border-radius: 999px 999px 0 0;
-  pointer-events: none;
-  animation: hero-fade 1.6s var(--ease) 0.9s both;
-}
-.hero__stage::before {
-  --step: 28px;
-}
-.hero__stage::after {
-  --step: 60px;
-  border-color: rgba(217, 184, 116, 0.14);
+  width: 40px;
+  height: 1px;
+  background: var(--hero-gold);
 }
 .hero__title {
-  position: absolute;
-  inset: calc(var(--head) + 40px) 0 0;
-  display: grid;
-  align-content: center;
   margin: 0;
+  display: grid;
   font-family: var(--font-serif), "Cormorant Garamond", Georgia, serif;
   font-weight: 500;
-  font-size: clamp(58px, 10.4vw, 184px);
-  line-height: 0.86;
+  font-size: clamp(64px, min(9.4vw, 16.5svh), 172px);
+  line-height: 0.9;
   letter-spacing: -0.025em;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 10px 44px rgba(0, 0, 0, 0.6);
-  pointer-events: none;
+  text-shadow: 0 10px 44px rgba(0, 0, 0, 0.5);
 }
 .hero__line {
   display: block;
   overflow: hidden;
-  padding: 0 0.06em 0.08em;
-  justify-self: center;
+  padding: 0 0.04em 0.1em;
+  margin-bottom: -0.1em;
 }
 .hero__line > span {
   display: block;
   animation: hero-rise 1.3s var(--ease) both;
 }
-.hero__line--a {
-  transform: translateX(-26%);
-}
 .hero__line--a > span {
-  animation-delay: 0.55s;
+  animation-delay: 0.5s;
 }
 .hero__line--b {
-  transform: translateX(18%);
+  padding-left: 0.9em;
 }
 .hero__line--b > span {
-  animation-delay: 0.68s;
+  animation-delay: 0.62s;
 }
 .hero__line--b em {
   font-style: italic;
   color: var(--hero-gold);
 }
 .hero__line--c {
-  transform: translateX(42%);
+  padding-left: 2.6em;
 }
 .hero__line--c > span {
-  animation-delay: 0.81s;
+  animation-delay: 0.74s;
 }
-.hero__side {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  font-size: 10.5px;
-  font-weight: 500;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
+.hero__lead {
+  max-width: 38ch;
+  margin-top: clamp(22px, 3.4svh, 36px);
+  font-size: clamp(15px, 1.15vw, 17px);
+  line-height: 1.65;
   color: rgba(255, 253, 247, 0.72);
-  writing-mode: vertical-rl;
-  animation: hero-fade 1.4s var(--ease) 1.2s both;
+  animation: hero-fade 1.4s var(--ease) 1s both;
 }
-.hero__side--l {
-  left: var(--pad);
-  transform: translateY(-50%) rotate(180deg);
+.hero__cta {
+  margin-top: clamp(24px, 4svh, 40px);
+  animation: hero-fade 1.4s var(--ease) 1.15s both;
 }
-.hero__side--r {
-  right: var(--pad);
-  transform: translateY(-50%);
-}
-.hero__foot {
-  position: relative;
-  z-index: 1;
+
+/* Arch film */
+.hero__stage {
+  height: 100%;
+  min-height: 0;
   display: flex;
   justify-content: center;
-  padding: 28px var(--pad) clamp(28px, 3.4vw, 44px);
-  animation: hero-fade 1.4s var(--ease) 1.25s both;
+  align-items: flex-end;
+  /* Room for the outer outline above and beside the frame. */
+  padding: var(--step-2) var(--step-2) 0;
 }
+.hero__arch {
+  position: relative;
+  height: 100%;
+  max-height: 820px;
+  aspect-ratio: 9 / 16;
+}
+.hero__arch::before,
+.hero__arch::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--s) * -1) calc(var(--s) * -1) 0;
+  border: 1px solid rgba(217, 184, 116, var(--a));
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+  animation: hero-fade 1.6s var(--ease) 0.9s both;
+}
+.hero__arch::before {
+  --s: var(--step-1);
+  --a: 0.32;
+}
+.hero__arch::after {
+  --s: var(--step-2);
+  --a: 0.16;
+}
+.hero__frame {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px 999px 0 0;
+  overflow: hidden;
+  box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+  animation: hero-arch 1.7s var(--ease) 0.15s both;
+}
+.hero__frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: inherit;
+  filter: brightness(0.88) contrast(1.04);
+  animation: hero-zoom 2.4s var(--ease) 0.15s both;
+}
+.hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, transparent 60%, rgba(11, 9, 7, 0.45) 100%);
+  pointer-events: none;
+}
+
 @keyframes hero-fade {
   from {
     opacity: 0;
@@ -830,44 +845,77 @@ p {
     transform: translateY(110%);
   }
 }
-@media (max-width: 760px) {
+
+/* Tablet and phone: the film fills the hero, the headline sits over its foot
+   and the button goes underneath. */
+@media (max-width: 860px) {
   .hero {
-    min-height: 560px;
-    --frame-h: min(calc(72vw * 16 / 9), calc(100svh - var(--bar) - var(--head) - 200px));
+    --step-1: 14px;
+    --step-2: 30px;
+    min-height: 600px;
+    padding: calc(var(--head) + 28px) 0 28px;
   }
-  .hero__stage::before {
-    --step: 14px;
+  .hero__veil {
+    background:
+      radial-gradient(110% 80% at 50% 45%, rgba(11, 9, 7, 0.25) 20%, rgba(11, 9, 7, 0.8) 100%),
+      linear-gradient(180deg, rgba(11, 9, 7, 0.6) 0%, transparent 25%, transparent 70%, rgba(11, 9, 7, 0.9) 100%);
   }
-  .hero__stage::after {
-    --step: 30px;
+  .hero__inner {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 24px;
+  }
+  .hero__copy {
+    display: contents;
+  }
+  .hero__eyebrow,
+  .hero__lead {
+    display: none;
   }
   .hero__stage {
-    align-items: end;
+    grid-area: 1 / 1;
+  }
+  .hero__arch {
+    max-width: calc(100vw - 2 * var(--pad) - 2 * var(--step-2));
+  }
+  .hero__frame video {
+    filter: brightness(0.78) contrast(1.05);
+  }
+  .hero__frame::after {
+    background: linear-gradient(180deg, rgba(11, 9, 7, 0.1) 0%, rgba(11, 9, 7, 0.3) 45%, rgba(11, 9, 7, 0.6) 100%);
   }
   .hero__title {
-    align-content: end;
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    z-index: 1;
     padding-bottom: 6%;
-    font-size: clamp(52px, 16.5vw, 80px);
-  }
-  .hero__line--a {
-    transform: translateX(-12%);
+    font-size: clamp(50px, 15vw, 84px);
+    text-shadow:
+      0 2px 6px rgba(0, 0, 0, 0.45),
+      0 10px 44px rgba(0, 0, 0, 0.6);
   }
   .hero__line--b {
-    transform: translateX(10%);
+    padding-left: 0.7em;
   }
   .hero__line--c {
-    transform: translateX(30%);
+    padding-left: 2.2em;
   }
-  .hero__side {
-    display: none;
+  .hero__cta {
+    grid-area: 2 / 1;
+    justify-self: center;
+    margin: 0;
+  }
+  .hero .btn {
+    min-height: 48px;
+    padding: 0 26px;
+    font-size: 11px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .hero *,
   .hero *::before,
-  .hero::before,
-  .hero__stage::before,
-  .hero__stage::after {
+  .hero *::after {
     animation: none !important;
   }
 }

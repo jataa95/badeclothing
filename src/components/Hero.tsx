@@ -5,9 +5,10 @@ import { useEffect, useRef } from "react";
 import { ArrowIcon } from "./Icons";
 
 /**
- * Full-screen editorial hero: one film (The Citrine Royale) shown crisp inside an
- * arch frame — a nod to the stepped arches in the Bade studio — over a blurred,
- * darkened copy of itself. Both copies play only while the hero is on screen.
+ * Editorial split hero: the headline on the left, the Citrine Royale film in an
+ * arch frame on the right, over a blurred, darkened copy of the same film. The
+ * arch takes its height from the space inside the hero, so it can never run up
+ * into the navbar whatever the window size. Both films play only on screen.
  */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -39,36 +40,37 @@ export function Hero() {
       <video ref={bg} className="hero__bg" src="/videos/hero.mp4" poster="/images/posters/hero.webp" muted loop playsInline autoPlay preload="auto" aria-hidden tabIndex={-1} />
       <div className="hero__veil" />
 
-      <p className="hero__side hero__side--l" aria-hidden>
-        Bespoke &nbsp;·&nbsp; Ready-to-wear
-      </p>
-      <p className="hero__side hero__side--r" aria-hidden>
-        Lagos Island &nbsp;·&nbsp; Est. Bade
-      </p>
-
-      <div className="hero__stage">
-        <div className="hero__frame">
-          <video ref={fg} src="/videos/hero.mp4" poster="/images/posters/hero.webp" muted loop playsInline autoPlay preload="auto" aria-label="A model wearing The Citrine Royale kaftan" />
-        </div>
-        <h1 className="hero__title">
-          <span className="hero__line hero__line--a">
-            <span>Let&rsquo;s make</span>
-          </span>
-          <span className="hero__line hero__line--b">
-            <span>
-              <em>your next</em>
+      <div className="wrap hero__inner">
+        <div className="hero__copy">
+          <p className="hero__eyebrow">Bespoke &amp; ready-to-wear · Lagos</p>
+          <h1 className="hero__title">
+            <span className="hero__line hero__line--a">
+              <span>Let&rsquo;s make</span>
             </span>
-          </span>
-          <span className="hero__line hero__line--c">
-            <span>fit.</span>
-          </span>
-        </h1>
-      </div>
+            <span className="hero__line hero__line--b">
+              <span>
+                <em>your next</em>
+              </span>
+            </span>
+            <span className="hero__line hero__line--c">
+              <span>fit.</span>
+            </span>
+          </h1>
+          <p className="hero__lead">Kaftans, two-piece sets and shirts cut to fit you, tailored in Lagos and delivered nationwide.</p>
+          <div className="hero__cta">
+            <Link href="/shop" className="btn btn--light">
+              Shop the collection <ArrowIcon />
+            </Link>
+          </div>
+        </div>
 
-      <div className="hero__foot">
-        <Link href="/shop" className="btn btn--light">
-          Shop the collection <ArrowIcon />
-        </Link>
+        <div className="hero__stage">
+          <div className="hero__arch">
+            <div className="hero__frame">
+              <video ref={fg} src="/videos/hero.mp4" poster="/images/posters/hero.webp" muted loop playsInline autoPlay preload="auto" aria-label="A model wearing The Citrine Royale kaftan" />
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

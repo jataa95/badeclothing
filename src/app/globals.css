@@ -595,7 +595,8 @@ p {
   max-height: 1100px;
   margin-top: calc(var(--head) * -1);
   overflow: hidden;
-  background: var(--night);
+  --hero-gold: #b98a35;
+  background: #0b0907;
   color: var(--paper);
   display: grid;
   grid-template-rows: 1fr auto;
@@ -606,7 +607,7 @@ p {
   width: 112%;
   height: 112%;
   object-fit: cover;
-  filter: blur(38px) saturate(1.15) brightness(0.55);
+  filter: blur(40px) saturate(0.85) brightness(0.3);
   transform: scale(1.1);
   animation: hero-fade 1.6s var(--ease) both;
 }
@@ -614,8 +615,8 @@ p {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(120% 80% at 50% 45%, transparent 30%, rgba(20, 17, 13, 0.55) 100%),
-    linear-gradient(180deg, rgba(20, 17, 13, 0.45) 0%, transparent 22%, transparent 70%, rgba(20, 17, 13, 0.75) 100%);
+    radial-gradient(110% 80% at 50% 45%, rgba(11, 9, 7, 0.25) 20%, rgba(11, 9, 7, 0.8) 100%),
+    linear-gradient(180deg, rgba(11, 9, 7, 0.6) 0%, rgba(11, 9, 7, 0.2) 24%, rgba(11, 9, 7, 0.2) 66%, rgba(11, 9, 7, 0.9) 100%);
 }
 .hero__stage {
   position: relative;
@@ -636,7 +637,18 @@ p {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: brightness(0.78) contrast(1.05);
+  border-radius: inherit;
   animation: hero-zoom 2.4s var(--ease) 0.15s both;
+}
+/* Shade the film where the headline crosses it. */
+.hero__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgba(11, 9, 7, 0.15) 0%, rgba(11, 9, 7, 0.35) 45%, rgba(11, 9, 7, 0.55) 100%);
+  pointer-events: none;
 }
 /* Stepped arch outlines, echoing the Bade studio wall. */
 .hero__stage::before,
@@ -674,7 +686,7 @@ p {
   font-size: clamp(54px, 9.4vw, 168px);
   line-height: 0.92;
   letter-spacing: -0.035em;
-  text-shadow: 0 6px 40px rgba(0, 0, 0, 0.35);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 10px 44px rgba(0, 0, 0, 0.6);
   pointer-events: none;
 }
 .hero__line {
@@ -701,7 +713,7 @@ p {
 }
 .hero__line--b em {
   font-style: italic;
-  color: var(--gold-soft);
+  color: var(--hero-gold);
 }
 .hero__line--c {
   transform: translateX(42%);
@@ -717,7 +729,7 @@ p {
   font-weight: 500;
   letter-spacing: 0.32em;
   text-transform: uppercase;
-  color: rgba(255, 253, 247, 0.6);
+  color: rgba(255, 253, 247, 0.72);
   writing-mode: vertical-rl;
   animation: hero-fade 1.4s var(--ease) 1.2s both;
 }
@@ -756,11 +768,11 @@ p {
   font-weight: 500;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--gold-soft);
+  color: var(--hero-gold);
 }
 .hero__no {
   font-style: italic;
-  color: var(--gold-soft);
+  color: var(--hero-gold);
 }
 .hero__caption:hover > span:last-child {
   text-decoration: underline;
@@ -778,7 +790,7 @@ p {
   display: block;
   width: 100%;
   height: 40%;
-  background: var(--gold-soft);
+  background: var(--hero-gold);
   animation: hero-scroll 2.2s var(--ease) infinite;
 }
 .hero__actions {
